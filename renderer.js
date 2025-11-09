@@ -1,5 +1,6 @@
 // State management
 let state = {
+  currentTab: 'organizer',
   apiInitialized: false,
   sourceFolder: null,
   destinationFolder: null,
@@ -35,6 +36,17 @@ const statStatus = document.getElementById('statStatus');
 const processedCount = document.getElementById('processedCount');
 const matchedCount = document.getElementById('matchedCount');
 const progressPercent = document.getElementById('progressPercent');
+const navOrganizer = document.getElementById('navOrganizer');
+const navViewer = document.getElementById('navViewer');
+const navSettings = document.getElementById('navSettings');
+
+const pageOrganizer = document.getElementById('pageOrganizer');
+const pageViewer = document.getElementById('pageViewer');
+const pageSettings = document.getElementById('pageSettings');
+
+const viewerGrid = document.getElementById('viewerGrid');
+const viewerMessage = document.getElementById('viewerMessage');
+const refreshViewerBtn = document.getElementById('refreshViewerBtn');
 
 // Initialize app
 async function initializeApp() {
@@ -50,14 +62,14 @@ async function initializeApp() {
     const result = await window.electronAPI.initializeAPI(config.apiKey);
     if (result.success) {
       state.apiInitialized = true;
-      apiStatusBadge.innerHTML = '<span class="status-badge success">✓ API Ready</span>';
+      apiStatusBadge.innerHTML = '<span class="status-badge success">API Ready</span>';
       logMessage('API initialized automatically from config', 'success');
     } else {
-      apiStatusBadge.innerHTML = '<span class="status-badge error">✗ API Error</span>';
+      apiStatusBadge.innerHTML = '<span class="status-badge error">API Error</span>';
       logMessage(`API initialization failed: ${result.message}`, 'error');
     }
   } else {
-    apiStatusBadge.innerHTML = '<span class="status-badge error">⚠️ Set API key in config.js</span>';
+    apiStatusBadge.innerHTML = '<span class="status-badge error">Set API key in config.js</span>';
   }
   
   // Load default folders
@@ -348,8 +360,93 @@ function logMessage(message, type = 'info') {
   logContainer.scrollTop = logContainer.scrollHeight;
 }
 
+function switchTab(tab) {
+  state.currentTab = tab;
+  
+  // Update nav items
+  [navOrganizer, navViewer, navSettings].forEach(nav => nav.classList.remove('active'));
+  // Update pages
+  [pageOrganizer, pageViewer, pageSettings].forEach(page => page.style.display = 'none');
+  
+  if (tab === 'organizer') {
+    navOrganizer.classList.add('active');
+    pageOrganizer.style.display = 'block';
+  } else if (tab === 'viewer') {
+    navViewer.classList.add('active');
+    pageViewer.style.display = 'block';
+    loadViewerImages(); // Load images when tab is clicked
+  } else if (tab === 'settings') {
+    navSettings.classList.add('active');
+    pageSettings.style.display = 'block';
+  }
+}
+
+// ADD this new function to load images into the viewer
+async function loadViewerImages() {
+  if (!state.sourceFolder && !state.destinationFolder) {
+    viewerGrid.innerHTML = '';
+    viewerMessage.textContent = 'Please select a source or destination folder in the "Organizer" tab first.';
+    viewerMessage.style.display = 'block';
+    return;
+  }
+  
+  viewerMessage.style.display = 'none';
+  viewerGrid.innerHTML = '<div class="empty-state">Loading images...</div>';
+  
+  try {
+    // Call the new IPC function
+    const result = await window.electronAPI.getAllViewerImages(state.sourceFolder, state.destinationFolder);
+    
+    if (result.success) {
+      if (result.images.length === 0) {
+        viewerGrid.innerHTML = '';
+        viewerMessage.textContent = 'No images found in the selected folders.';
+        viewerMessage.style.display = 'block';
+        return;
+      }
+      
+      viewerGrid.innerHTML = ''; // Clear loading message
+      result.images.forEach(imagePath => {
+        const container = document.createElement('div');
+        container.className = 'viewer-image-container';
+
+        const img = document.createElement('img');
+        img.className = 'viewer-image';
+
+        // Use file:// protocol to load local images securely
+        img.src = `file://${imagePath}`;
+        img.alt = imagePath;
+        img.title = imagePath; // Show path on hover
+
+        // Add click handler to open popup
+        img.style.cursor = 'pointer';
+        img.addEventListener('click', async () => {
+          await window.electronAPI.openImagePopup(imagePath);
+        });
+
+        container.appendChild(img);
+        viewerGrid.appendChild(container);
+      });
+      
+    } else {
+      viewerMessage.textContent = `Error loading images: ${result.message}`;
+      viewerMessage.style.display = 'block';
+    }
+  } catch (error) {
+    viewerGrid.innerHTML = '';
+    viewerMessage.textContent = `Error loading images: ${error.message}`;
+    viewerMessage.style.display = 'block';
+  }
+}
+navOrganizer.addEventListener('click', () => switchTab('organizer'));
+navViewer.addEventListener('click', () => switchTab('viewer'));
+navSettings.addEventListener('click', () => switchTab('settings'));
+refreshViewerBtn.addEventListener('click', loadViewerImages);
 // Make deleteCategory available globally
 window.deleteCategory = deleteCategory;
 
 // Initialize on load
-initializeApp();
+initializeApp().then(() => {
+  // Show the default tab after config is loaded
+  switchTab('organizer'); 
+});

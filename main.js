@@ -6,6 +6,7 @@ const { GoogleGenerativeAI } = require('@google/generative-ai');
 const config = require('./config');
 
 let mainWindow;
+let imagePopupWindow = null;
 let genAI;
 let model;
 
@@ -15,7 +16,7 @@ function createWindow() {
     height: 900,
     minWidth: 1200,
     minHeight: 700,
-    backgroundColor: '#0f0f0f',
+    backgroundColor: '#16213e',
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
@@ -23,12 +24,21 @@ function createWindow() {
     },
     titleBarStyle: 'hidden',
     titleBarOverlay: {
-      color: '#0f0f0f',
+      color: '#1a1a2e',
       symbolColor: '#ffffff'
     }
   });
 
   mainWindow.loadFile('index.html');
+
+  // Close popup when main window is focused
+  mainWindow.on('focus', () => {
+    if (imagePopupWindow && !imagePopupWindow.isDestroyed()) {
+      imagePopupWindow.close();
+      imagePopupWindow = null;
+    }
+  });
+
   // mainWindow.webContents.openDevTools(); // Uncomment for debugging
 }
 
@@ -216,3 +226,106 @@ function getMimeType(filePath) {
   };
   return mimeTypes[ext] || 'image/jpeg';
 }
+
+
+async function readDirRecursive(dir) {
+  const imageExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp'];
+  let allImages = [];
+  try {
+    const items = await fs.readdir(dir, { withFileTypes: true });
+    for (const item of items) {
+      const fullPath = path.join(dir, item.name);
+      if (item.isDirectory()) {
+        allImages = allImages.concat(await readDirRecursive(fullPath));
+      } else if (item.isFile()) {
+        const ext = path.extname(item.name).toLowerCase();
+        if (imageExtensions.includes(ext)) {
+          allImages.push(fullPath);
+        }
+      }
+    }
+  } catch (error) {
+    console.error(`Failed to read directory ${dir}: ${error.message}`);
+    // Don't throw, just skip this directory
+  }
+  return allImages;
+}
+
+// ... (keep all existing ipcMain.handle functions) ...
+
+// ADD this new IPC handler to find all images for the viewer
+ipcMain.handle('get-all-viewer-images', async (event, sourceFolder, destinationFolder) => {
+  try {
+    let sourceImages = [];
+    let destImages = [];
+
+    if (sourceFolder) {
+      // Get images from source (non-recursively, matching original get-images)
+      const sourceFiles = await fs.readdir(sourceFolder);
+      const imageExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp'];
+      sourceImages = sourceFiles
+        .filter(file => imageExtensions.includes(path.extname(file).toLowerCase()))
+        .map(file => path.join(sourceFolder, file));
+    }
+
+    if (destinationFolder) {
+      // Get images from destination (recursively)
+      destImages = await readDirRecursive(destinationFolder);
+    }
+
+    // Combine and remove duplicates
+    const allImages = [...new Set([...sourceImages, ...destImages])];
+    return { success: true, images: allImages };
+  } catch (error) {
+    return { success: false, message: error.message };
+  }
+});
+
+// Open image popup window
+ipcMain.handle('open-image-popup', async (event, imagePath) => {
+  try {
+    // Close existing popup if any
+    if (imagePopupWindow && !imagePopupWindow.isDestroyed()) {
+      imagePopupWindow.close();
+    }
+
+    // Get image dimensions using sharp or a simple method
+    const sizeOf = require('image-size');
+    let dimensions;
+    try {
+      dimensions = sizeOf(imagePath);
+    } catch (err) {
+      // Fallback to default size if image-size fails
+      dimensions = { width: 900, height: 700 };
+    }
+
+    // Create new popup window sized to image
+    imagePopupWindow = new BrowserWindow({
+      width: dimensions.width,
+      height: dimensions.height,
+      parent: mainWindow,
+      modal: false,
+      frame: false,
+      backgroundColor: '#000000',
+      autoHideMenuBar: true,
+      webPreferences: {
+        nodeIntegration: false,
+        contextIsolation: true,
+        preload: path.join(__dirname, 'preload.js')
+      }
+    });
+
+    // Load the popup HTML and pass the image path via query param
+    const encodedPath = encodeURIComponent(imagePath);
+    imagePopupWindow.loadFile('image-popup.html', { query: { imagePath: encodedPath } });
+
+    // Clean up reference when window is closed
+    imagePopupWindow.on('closed', () => {
+      imagePopupWindow = null;
+    });
+
+    return { success: true };
+  } catch (error) {
+    return { success: false, message: error.message };
+  }
+});

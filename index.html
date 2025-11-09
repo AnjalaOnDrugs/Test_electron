@@ -11,9 +11,18 @@
       box-sizing: border-box;
     }
 
+    @keyframes shimmer {
+      0% {
+        background-position: -200% center;
+      }
+      100% {
+        background-position: 200% center;
+      }
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Oxygen, Ubuntu, sans-serif;
-      background: #0f0f0f;
+      background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 50%, #16213e 100%);
       color: #ffffff;
       overflow: hidden;
       height: 100vh;
@@ -27,8 +36,11 @@
     /* Sidebar */
     .sidebar {
       width: 260px;
-      background: #1a1a1a;
-      border-right: 1px solid #2a2a2a;
+      background: rgba(26, 26, 46, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
       display: flex;
       flex-direction: column;
       padding: 20px;
@@ -45,18 +57,25 @@
     .logo-icon {
       width: 36px;
       height: 36px;
-      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #4F46E5 100%);
+      background-size: 200% auto;
       border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 20px;
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: shimmer 3s linear infinite;
     }
 
     .logo-text {
       font-size: 24px;
       font-weight: 700;
-      color: #ffffff;
+      background: linear-gradient(135deg, #ffffff 0%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .nav-section {
@@ -88,13 +107,16 @@
     }
 
     .nav-item:hover {
-      background: #252525;
+      background: rgba(255, 255, 255, 0.05);
       color: #fff;
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.2);
     }
 
     .nav-item.active {
-      background: #4F46E5;
+      background: rgba(79, 70, 229, 0.3);
       color: #fff;
+      border: 1px solid rgba(124, 58, 237, 0.5);
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     .nav-icon {
@@ -106,9 +128,9 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.8) 0%, rgba(124, 58, 237, 0.8) 100%);
       color: white;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 12px 20px;
       border-radius: 8px;
       cursor: pointer;
@@ -120,11 +142,15 @@
       justify-content: center;
       gap: 8px;
       margin-top: auto;
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+      box-shadow: 0 12px 32px rgba(79, 70, 229, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.9) 0%, rgba(124, 58, 237, 0.9) 100%);
     }
 
     /* Main Content */
@@ -132,6 +158,7 @@
       flex: 1;
       overflow-y: auto;
       padding: 30px 40px;
+      background: rgba(15, 15, 30, 0.2);
     }
 
     .header {
@@ -142,6 +169,7 @@
       font-size: 28px;
       font-weight: 700;
       margin-bottom: 8px;
+      text-shadow: 0 2px 20px rgba(124, 58, 237, 0.3);
     }
 
     .header p {
@@ -150,11 +178,14 @@
     }
 
     .section {
-      background: #1a1a1a;
-      border-radius: 12px;
+      background: rgba(26, 26, 46, 0.5);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 16px;
       padding: 24px;
       margin-bottom: 20px;
-      border: 1px solid #2a2a2a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .section-header {
@@ -178,30 +209,36 @@
     }
 
     .folder-card {
-      background: #252525;
-      border: 1px solid #333;
-      border-radius: 10px;
+      background: rgba(37, 37, 60, 0.4);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
       padding: 16px;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.3s;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     }
 
     .folder-card:hover {
-      background: #2a2a2a;
-      border-color: #4F46E5;
-      transform: translateY(-2px);
+      background: rgba(37, 37, 60, 0.6);
+      border-color: rgba(79, 70, 229, 0.6);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .folder-icon {
       width: 48px;
       height: 48px;
-      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
-      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.8) 0%, rgba(124, 58, 237, 0.8) 100%);
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 24px;
       margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .folder-name {
@@ -231,19 +268,23 @@
 
     .input-field {
       width: 100%;
-      background: #252525;
-      border: 1px solid #333;
-      border-radius: 8px;
+      background: rgba(37, 37, 60, 0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
       padding: 12px 16px;
       color: #fff;
       font-size: 14px;
-      transition: all 0.2s;
+      transition: all 0.3s;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
     }
 
     .input-field:focus {
       outline: none;
-      border-color: #4F46E5;
-      background: #2a2a2a;
+      border-color: rgba(79, 70, 229, 0.6);
+      background: rgba(37, 37, 60, 0.5);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.2);
     }
 
     .input-field::placeholder {
@@ -251,38 +292,50 @@
     }
 
     .btn {
-      background: #252525;
-      border: 1px solid #333;
+      background: rgba(37, 37, 60, 0.4);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: #fff;
       padding: 10px 20px;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
       font-size: 14px;
       font-weight: 500;
-      transition: all 0.2s;
+      transition: all 0.3s;
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
     .btn:hover {
-      background: #2a2a2a;
-      border-color: #4F46E5;
+      background: rgba(37, 37, 60, 0.6);
+      border-color: rgba(79, 70, 229, 0.6);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .btn-success {
-      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-      border: none;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.7) 0%, rgba(5, 150, 105, 0.7) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     .btn-success:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.8) 0%, rgba(5, 150, 105, 0.8) 100%);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     .btn-danger {
-      background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
-      border: none;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.7) 0%, rgba(220, 38, 38, 0.7) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-danger:hover {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.8) 0%, rgba(220, 38, 38, 0.8) 100%);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     .categories-grid {
@@ -292,17 +345,21 @@
     }
 
     .category-card {
-      background: #252525;
-      border: 1px solid #333;
-      border-radius: 10px;
+      background: rgba(37, 37, 60, 0.4);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
       padding: 16px;
       position: relative;
-      transition: all 0.2s;
+      transition: all 0.3s;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     }
 
     .category-card:hover {
-      background: #2a2a2a;
-      border-color: #4F46E5;
+      background: rgba(37, 37, 60, 0.6);
+      border-color: rgba(79, 70, 229, 0.6);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .category-header {
@@ -344,17 +401,20 @@
     }
 
     .progress-bar-container {
-      background: #252525;
-      border-radius: 8px;
+      background: rgba(37, 37, 60, 0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 12px;
       height: 40px;
       overflow: hidden;
       margin-bottom: 16px;
-      border: 1px solid #333;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
     }
 
     .progress-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, #4F46E5 0%, #7C3AED 100%);
+      background: linear-gradient(90deg, rgba(79, 70, 229, 0.8) 0%, rgba(124, 58, 237, 0.8) 100%);
       transition: width 0.3s ease;
       display: flex;
       align-items: center;
@@ -362,17 +422,21 @@
       color: #fff;
       font-size: 13px;
       font-weight: 600;
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     .log-container {
-      background: #252525;
-      border: 1px solid #333;
-      border-radius: 10px;
+      background: rgba(20, 20, 35, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
       padding: 16px;
       max-height: 300px;
       overflow-y: auto;
       font-family: 'Consolas', 'Monaco', monospace;
       font-size: 12px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
     }
 
     .log-entry {
@@ -411,13 +475,21 @@
     }
 
     .status-badge.success {
-      background: rgba(16, 185, 129, 0.1);
+      background: rgba(16, 185, 129, 0.2);
       color: #10B981;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
     }
 
     .status-badge.error {
-      background: rgba(239, 68, 68, 0.1);
+      background: rgba(239, 68, 68, 0.2);
       color: #EF4444;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
     }
 
     .empty-state {
@@ -439,20 +511,21 @@
 
     /* Scrollbar */
     ::-webkit-scrollbar {
-      width: 8px;
+      width: 10px;
     }
 
     ::-webkit-scrollbar-track {
-      background: #1a1a1a;
+      background: rgba(26, 26, 46, 0.3);
     }
 
     ::-webkit-scrollbar-thumb {
-      background: #333;
-      border-radius: 4px;
+      background: rgba(124, 58, 237, 0.4);
+      border-radius: 8px;
+      border: 2px solid rgba(26, 26, 46, 0.3);
     }
 
     ::-webkit-scrollbar-thumb:hover {
-      background: #444;
+      background: rgba(124, 58, 237, 0.6);
     }
 
     .stats-grid {
@@ -463,28 +536,104 @@
     }
 
     .stat-card {
-      background: #252525;
-      border: 1px solid #333;
-      border-radius: 10px;
+      background: rgba(37, 37, 60, 0.4);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
       padding: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .stat-value {
       font-size: 24px;
       font-weight: 700;
-      color: #4F46E5;
+      color: #7C3AED;
       margin-bottom: 4px;
+      text-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
     }
 
     .stat-label {
       font-size: 12px;
       color: #666;
     }
+    
+    /* STYLES FOR TABS, VIEWER, and DRAGGING */
+
+    /* Draggable regions */
+    .main-content .header,
+    .sidebar .logo {
+      -webkit-app-region: drag;
+    }
+    
+    button,
+    .nav-item,
+    .folder-card,
+    .input-field,
+    .delete-btn {
+      -webkit-app-region: no-drag;
+    }
+
+    /* Tab content hiding/showing */
+    .page-content {
+      display: none; /* Hide all pages by default */
+    }
+    
+    .page-content.active {
+      display: block; /* Show only the active page */
+    }
+    
+    /* Viewer styles */
+    .viewer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 16px;
+    }
+    
+    .viewer-image-container {
+      position: relative;
+      width: 100%;
+      padding-top: 100%; /* 1:1 Aspect Ratio */
+      background: rgba(37, 37, 60, 0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s;
+    }
+
+    .viewer-image-container:hover {
+      border-color: rgba(124, 58, 237, 0.5);
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3);
+    }
+    
+    .viewer-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    
+    .viewer-image:hover {
+      transform: scale(1.05);
+    }
+    
+    .viewer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
   </style>
 </head>
 <body>
   <div class="app-container">
-    <!-- Sidebar -->
     <div class="sidebar">
       <div class="logo">
         <div class="logo-icon"><img src="/build/icon.ico"></div>
@@ -493,11 +642,15 @@
 
       <div class="nav-section">
         <div class="nav-title">Menu</div>
-        <div class="nav-item active">
+        <div class="nav-item active" id="navOrganizer">
           <div class="nav-icon">📁</div>
           <span>Organizer</span>
         </div>
-        <div class="nav-item">
+        <div class="nav-item" id="navViewer">
+          <div class="nav-icon">🖼️</div>
+          <span>Viewer</span>
+        </div>
+        <div class="nav-item" id="navSettings">
           <div class="nav-icon">⚙️</div>
           <span>Settings</span>
         </div>
@@ -524,98 +677,119 @@
       </button>
     </div>
 
-    <!-- Main Content -->
     <div class="main-content">
-      <div class="header">
-        <h1>AI Image Organizer</h1>
-        <p>Automatically organize your images using AI-powered analysis</p>
-      </div>
-
-      <!-- Folders Section -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-title">📂 Folders</div>
-          <span id="apiStatusBadge"></span>
+      
+      <div class="page-content active" id="pageOrganizer">
+        <div class="header">
+          <h1>AI Image Organizer</h1>
+          <p>Automatically organize your images using AI-powered analysis</p>
         </div>
-        
-        <div class="folder-grid">
-          <div class="folder-card" id="sourceFolderCard">
-            <div class="folder-icon">📥</div>
-            <div class="folder-name">Source Folder</div>
-            <div class="folder-path" id="sourceFolderPath">Click to select</div>
+
+        <div class="section">
+          <div class="section-header">
+            <div class="section-title">📂 Folders</div>
+            <span id="apiStatusBadge"></span>
           </div>
           
-          <div class="folder-card" id="destFolderCard">
-            <div class="folder-icon">📤</div>
-            <div class="folder-name">Destination Folder</div>
-            <div class="folder-path" id="destFolderPath">Click to select</div>
+          <div class="folder-grid">
+            <div class="folder-card" id="sourceFolderCard">
+              <div class="folder-icon">📥</div>
+              <div class="folder-name">Source Folder</div>
+              <div class="folder-path" id="sourceFolderPath">Click to select</div>
+            </div>
+            
+            <div class="folder-card" id="destFolderCard">
+              <div class="folder-icon">📤</div>
+              <div class="folder-name">Destination Folder</div>
+              <div class="folder-path" id="destFolderPath">Click to select</div>
+            </div>
           </div>
-        </div>
 
-        <button class="btn btn-success" id="loadImagesBtn" disabled>
-          <span>🔄</span>
-          <span>Load Images</span>
-        </button>
-      </div>
-
-      <!-- Categories Section -->
-      <div class="section">
-        <div class="section-header">
-          <div class="section-title">🏷️ Categories</div>
-          <span id="categoryCount" style="color: #666; font-size: 14px;">0 categories</span>
-        </div>
-
-        <div class="input-group">
-          <label class="input-label">Category Name</label>
-          <input type="text" class="input-field" id="categoryName" placeholder="e.g., Blackpink_Jisoo">
-        </div>
-
-        <div class="input-group">
-          <label class="input-label">Description (for AI analysis)</label>
-          <input type="text" class="input-field" id="categoryDesc" placeholder="e.g., Photos showing Jisoo from Blackpink">
-        </div>
-
-        <button class="btn btn-success" id="addCategoryBtn">
-          <span>➕</span>
-          <span>Add Category</span>
-        </button>
-
-        <div class="categories-grid" id="categoriesList" style="margin-top: 20px;"></div>
-      </div>
-
-      <!-- Processing Section -->
-      <div class="section progress-section" id="progressSection">
-        <div class="section-title" style="margin-bottom: 20px;">⚡ Processing</div>
-        
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-value" id="processedCount">0</div>
-            <div class="stat-label">Processed</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="matchedCount">0</div>
-            <div class="stat-label">Matched</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="progressPercent">0%</div>
-            <div class="stat-label">Progress</div>
-          </div>
-        </div>
-
-        <div class="progress-bar-container">
-          <div class="progress-bar-fill" id="progressBarFill">0%</div>
-        </div>
-
-        <div class="button-group" style="margin-bottom: 16px;">
-          <button class="btn btn-danger" id="stopBtn">
-            <span>⏹️</span>
-            <span>Stop Processing</span>
+          <button class="btn btn-success" id="loadImagesBtn" disabled>
+            <span>🔄</span>
+            <span>Load Images</span>
           </button>
         </div>
 
-        <div class="log-container" id="logContainer"></div>
-      </div>
-    </div>
+        <div class="section">
+          <div class="section-header">
+            <div class="section-title">🏷️ Categories</div>
+            <span id="categoryCount" style="color: #666; font-size: 14px;">0 categories</span>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Category Name</label>
+            <input type="text" class="input-field" id="categoryName" placeholder="e.g., Blackpink_Jisoo">
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Description (for AI analysis)</label>
+            <input type="text" class="input-field" id="categoryDesc" placeholder="e.g., Photos showing Jisoo from Blackpink">
+          </div>
+
+          <button class="btn btn-success" id="addCategoryBtn">
+            <span>➕</span>
+            <span>Add Category</span>
+          </button>
+
+          <div class="categories-grid" id="categoriesList" style="margin-top: 20px;"></div>
+        </div>
+
+        <div class="section progress-section" id="progressSection">
+          <div class="section-title" style="margin-bottom: 20px;">⚡ Processing</div>
+          
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="processedCount">0</div>
+              <div class="stat-label">Processed</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="matchedCount">0</div>
+              <div class="stat-label">Matched</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="progressPercent">0%</div>
+              <div class="stat-label">Progress</div>
+            </div>
+          </div>
+
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progressBarFill">0%</div>
+          </div>
+
+          <div class="button-group" style="margin-bottom: 16px;">
+            <button class="btn btn-danger" id="stopBtn">
+              <span>⏹️</span>
+              <span>Stop Processing</span>
+            </button>
+          </div>
+
+          <div class="log-container" id="logContainer"></div>
+        </div>
+      </div> <div class="page-content" id="pageViewer">
+        <div class="header">
+          <h1>Image Viewer</h1>
+          <p>Preview images from your source and destination folders.</p>
+        </div>
+        
+        <div class="section">
+          <div class="viewer-header">
+            <div class="section-title">All Images</div>
+            <button class="btn" id="refreshViewerBtn">
+              <span>🔄</span>
+              <span>Refresh Images</span>
+            </button>
+          </div>
+          <div id="viewerMessage" class="empty-state" style="display: none;"></div>
+          <div class="viewer-grid" id="viewerGrid">
+            </div>
+        </div>
+      </div> <div class="page-content" id="pageSettings">
+         <div class="header">
+          <h1>Settings</h1>
+          <p>App configuration (coming soon).</p>
+        </div>
+      </div> </div>
   </div>
 
   <script src="renderer.js"></script>

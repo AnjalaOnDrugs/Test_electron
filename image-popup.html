@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Viewer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: transparent;
+      display: block;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    .image-container {
+      width: 100%;
+      height: 100%;
+      display: block;
+      padding: 0;
+      margin: 0;
+    }
+
+    .full-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .image-info,
+    .close-hint {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="close-hint">Click main window to close</div>
+  <div class="image-container">
+    <img id="fullImage" class="full-image" alt="Full Image">
+  </div>
+  <div class="image-info" id="imageInfo"></div>
+
+  <script>
+    // Get the image path from the query parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const imagePath = decodeURIComponent(urlParams.get('imagePath'));
+
+    // Display the image
+    const imgElement = document.getElementById('fullImage');
+    const infoElement = document.getElementById('imageInfo');
+
+    if (imagePath && imagePath !== 'null') {
+      imgElement.src = `file://${imagePath}`;
+
+      // Extract filename from path
+      const pathParts = imagePath.split(/[\\/]/);
+      const filename = pathParts[pathParts.length - 1];
+      infoElement.textContent = filename;
+    } else {
+      infoElement.textContent = 'No image selected';
+    }
+
+    // Error handling
+    imgElement.addEventListener('error', () => {
+      infoElement.textContent = 'Failed to load image';
+      infoElement.style.color = '#EF4444';
+    });
+  </script>
+</body>
+</html>
